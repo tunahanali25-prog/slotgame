@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucky Spin Casino</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="slot-machine" id="slot-machine" data-theme="level-1">
+      <p class="eyebrow">Lucky Spin Casino</p>
+      <div class="top-bar">
+        <div class="coins-card">
+          <span class="label">Coins</span>
+          <strong id="coins">100</strong>
+          <small id="coin-cap" class="card-note">Vault cap: 5000</small>
+        </div>
+        <div class="status-card">
+          <span class="label">Active Boost</span>
+          <strong id="active-power-up">None</strong>
+          <small id="level-bonus" class="card-note">Level 1 bonus x1</small>
+        </div>
+      </div>
+
+      <div class="menu-tabs">
+        <button id="play-tab" class="tab-button active" type="button" data-screen="play-screen">🎰 Play</button>
+        <button id="map-tab" class="tab-button" type="button" data-screen="map-screen">🗺️ Map</button>
+        <button id="base-tab" class="tab-button" type="button" data-screen="base-screen">🏝️ Base</button>
+      </div>
+
+      <div class="screen-stack">
+        <section id="play-screen" class="screen active">
+          <div class="level-strip">
+            <div class="level-card">
+              <span class="label">Current Area</span>
+              <strong id="current-level-label">Level 1</strong>
+              <small id="theme-name" class="card-note">Classic Lights</small>
+            </div>
+            <div class="level-card">
+              <span class="label">Next Unlock</span>
+              <strong id="next-level-label">Level 2</strong>
+              <small id="next-level-hint" class="card-note">Need 200 coins</small>
+            </div>
+          </div>
+
+          <div class="progress-grid">
+            <div class="progress-card">
+              <span class="label">Daily Reward</span>
+              <button id="daily-reward-button" class="mini-button" type="button">Claim +50</button>
+              <small id="daily-reward-status" class="status-text">Ready to claim</small>
+            </div>
+            <div class="progress-card">
+              <span class="label">Bonus Wheel</span>
+              <button id="wheel-button" class="mini-button alt" type="button">Spin Wheel</button>
+              <small id="wheel-status" class="status-text">1 free spin available</small>
+            </div>
+          </div>
+
+          <div class="reels-frame" aria-label="Slot machine reels">
+            <div class="reel-window"><div class="reel-symbol" id="reel-0">&#127826;</div></div>
+            <div class="reel-window"><div class="reel-symbol" id="reel-1">&#127819;</div></div>
+            <div class="reel-window"><div class="reel-symbol" id="reel-2">&#11088;</div></div>
+          </div>
+
+          <p class="message" id="message">Tap spin to play.</p>
+          <p class="cost-note" id="reward-note">Each spin costs 10 coins. Higher levels increase your rewards.</p>
+
+          <div class="actions">
+            <button id="spin-button" class="spin-button" type="button">Spin</button>
+            <div class="secondary-actions">
+              <button id="shop-button" class="secondary-button" type="button">Shop</button>
+              <button id="restart-button" class="restart-button hidden" type="button">Restart Game</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="map-screen" class="screen">
+          <div class="screen-header">
+            <div>
+              <h2>Progress Map</h2>
+              <p>Unlock new zones to change the slot theme and boost rewards.</p>
+            </div>
+          </div>
+          <div class="map-scene">
+            <div class="map-cloud map-cloud-one"></div>
+            <div class="map-cloud map-cloud-two"></div>
+            <div class="map-road" id="map-road"></div>
+          </div>
+        </section>
+
+        <section id="base-screen" class="screen">
+          <div class="screen-header">
+            <div>
+              <h2>Player Base</h2>
+              <p>Grow your island to improve earnings and coin storage.</p>
+            </div>
+          </div>
+
+          <div class="base-island" id="base-island">
+            <button class="island-item house-item" id="house-visual" type="button">
+              <span class="building-emoji" id="house-emoji">🏠</span>
+              <span class="building-name">House</span>
+              <span class="building-level-tag" id="house-visual-level">Lv.0</span>
+            </button>
+            <button class="island-item casino-item" id="casino-visual" type="button">
+              <span class="building-emoji" id="casino-emoji">🎰</span>
+              <span class="building-name">Casino</span>
+              <span class="building-level-tag" id="casino-visual-level">Lv.0</span>
+            </button>
+            <button class="island-item vault-item" id="vault-visual" type="button">
+              <span class="building-emoji" id="vault-emoji">💰</span>
+              <span class="building-name">Vault</span>
+              <span class="building-level-tag" id="vault-visual-level">Lv.0</span>
+            </button>
+          </div>
+
+          <div class="base-grid">
+            <div class="base-card">
+              <span class="label">House</span>
+              <strong id="house-level">Level 0</strong>
+              <p class="base-copy">A visual-only comfort upgrade for your island.</p>
+              <button id="upgrade-house-button" class="mini-button" type="button">Upgrade House</button>
+              <small id="house-cost" class="status-text">Cost: 120</small>
+            </div>
+            <div class="base-card">
+              <span class="label">Casino</span>
+              <strong id="casino-level">Level 0</strong>
+              <p class="base-copy">Adds a bonus to every slot payout.</p>
+              <button id="upgrade-casino-button" class="mini-button alt" type="button">Upgrade Casino</button>
+              <small id="casino-cost" class="status-text">Cost: 250</small>
+            </div>
+            <div class="base-card">
+              <span class="label">Vault</span>
+              <strong id="vault-level">Level 0</strong>
+              <p class="base-copy">Raises the maximum number of coins you can store.</p>
+              <button id="upgrade-vault-button" class="mini-button" type="button">Upgrade Vault</button>
+              <small id="vault-cost" class="status-text">Cost: 180</small>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="shop-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="shop-modal"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>Shop</h2>
+        <button class="icon-button" type="button" data-close-modal="shop-modal" aria-label="Close shop">&times;</button>
+      </div>
+      <div class="shop-section">
+        <h3>Coin Packs</h3>
+        <div class="shop-grid">
+          <button class="shop-item" type="button" data-shop-type="coins" data-value="100" data-cost="20"><span>100 Coins</span><small>Cost: 20</small></button>
+          <button class="shop-item" type="button" data-shop-type="coins" data-value="500" data-cost="120"><span>500 Coins</span><small>Cost: 120</small></button>
+          <button class="shop-item" type="button" data-shop-type="coins" data-value="1000" data-cost="220"><span>1000 Coins</span><small>Cost: 220</small></button>
+        </div>
+      </div>
+      <div class="shop-section">
+        <h3>Power-Ups</h3>
+        <div class="shop-grid">
+          <button class="shop-item" type="button" data-shop-type="powerup" data-value="doubleWin" data-cost="40"><span>Double Win</span><small>Cost: 40</small></button>
+          <button class="shop-item" type="button" data-shop-type="powerup" data-value="luckySpin" data-cost="35"><span>Lucky Spin</span><small>Cost: 35</small></button>
+          <button class="shop-item" type="button" data-shop-type="powerup" data-value="jackpotBoost" data-cost="60"><span>Jackpot Boost</span><small>Cost: 60</small></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="wheel-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="wheel-modal"></div>
+    <div class="modal-panel wheel-panel">
+      <div class="modal-header">
+        <h2>Bonus Wheel</h2>
+        <button class="icon-button" type="button" data-close-modal="wheel-modal" aria-label="Close wheel">&times;</button>
+      </div>
+      <div class="wheel-stage">
+        <div class="wheel-pointer"></div>
+        <div class="wheel" id="wheel"><div class="wheel-center">SPIN</div></div>
+      </div>
+      <p class="wheel-result" id="wheel-result">One free wheel spin every 24 hours.</p>
+      <button id="spin-wheel-button" class="spin-button wheel-action" type="button">Spin The Wheel</button>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="unlock-modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="unlock-modal"></div>
+    <div class="modal-panel unlock-panel">
+      <div class="modal-header">
+        <h2>Unlock Area</h2>
+        <button class="icon-button" type="button" data-close-modal="unlock-modal" aria-label="Close unlock popup">&times;</button>
+      </div>
+      <p class="unlock-copy" id="unlock-copy">Unlock this area to continue your journey.</p>
+      <div class="unlock-summary">
+        <div class="unlock-box">
+          <span class="label">Area</span>
+          <strong id="unlock-level-name">Level 2</strong>
+        </div>
+        <div class="unlock-box">
+          <span class="label">Cost</span>
+          <strong id="unlock-level-cost">200 coins</strong>
+        </div>
+      </div>
+      <button id="confirm-unlock-button" class="spin-button" type="button">Unlock</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
